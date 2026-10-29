@@ -1,10 +1,12 @@
 // Power Query (M) Transformation Script — Automated Sales MIS Ingestion
-// Mirrors the validation & SKU enrichment steps implemented in scripts/run_mis_and_inventory_eda.py
+// Update FolderPath below to your local clone folder before running inside Excel -> Data -> Get Data -> Blank Query
 
 let
+    FolderPath = "F:\resume\sales-mis-excel-python-automation",
+
     // 1. Load Raw Multi-Region Sales CSV
     RawSource = Csv.Document(
-        File.Contents("data/raw_sales_mis.csv"),
+        File.Contents(FolderPath & "\data\raw_sales_mis.csv"),
         [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]
     ),
     PromotedHeaders = Table.PromoteHeaders(RawSource, [PromoteAllScalars=true]),
@@ -28,7 +30,10 @@ let
     DeduplicatedSales = Table.Distinct(FilteredValid, {"tx_id"}),
 
     // 4. Load SKU Master & Left-Join (Equivalent to XLOOKUP enrichment)
-    SkuSource = Csv.Document(File.Contents("data/sku_master.csv"), [Delimiter=",", Encoding=65001]),
+    SkuSource = Csv.Document(
+        File.Contents(FolderPath & "\data\sku_master.csv"),
+        [Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]
+    ),
     SkuMaster = Table.PromoteHeaders(SkuSource, [PromoteAllScalars=true]),
     MergedSKU = Table.NestedJoin(DeduplicatedSales, {"sku_id"}, SkuMaster, {"sku_id"}, "SKU", JoinKind.LeftOuter),
     ExpandedSKU = Table.ExpandTableColumn(MergedSKU, "SKU", {"category", "list_price", "unit_cost", "lead_time_days"}),

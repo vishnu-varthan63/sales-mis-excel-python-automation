@@ -32,6 +32,6 @@ Weekly sales MIS compilation previously required **3 hours** of manual spreadshe
 | :--- | :--- | :--- |
 | **Automation Script** | Python pipeline: data validation, EDA, ABC classification, Excel builder | [run_mis_and_inventory_eda.py](./scripts/run_mis_and_inventory_eda.py) |
 | **Excel MIS Workbook** | 5-sheet `.xlsx` with live `SUMIF`/`COUNTIF` formulas, audit & ABC tabs | [Automated_Sales_MIS.xlsx](./excel/Automated_Sales_MIS.xlsx) |
-| **Power Query M Script** | Reusable Power Query ingestion & validation transformation script | [power_query_m_steps.m](./excel/power_query_m_steps.m) |
+| **Power Query M Script** | Reusable Power Query ingestion & validation transformation script | [power_query_m_steps.pq](./excel/power_query_m_steps.pq) |
 | **Findings Report** | Validation summary, ABC policy recommendations, seasonal peaks | [MIS_and_Inventory_Findings.md](./reports/MIS_and_Inventory_Findings.md) |
 | **Clean & Audit Datasets** | Raw/clean MIS CSVs, quarantined anomalies, and ABC reorder table | [data/](./data/) |
