@@ -2,7 +2,7 @@
 // Update FolderPath below to your local clone folder before running inside Excel -> Data -> Get Data -> Blank Query
 
 let
-    FolderPath = "F:\resume\sales-mis-excel-python-automation",
+    FolderPath = "F:\resume\BA\sales-mis-excel-python-automation",
 
     // 1. Load Raw Multi-Region Sales CSV
     RawSource = Csv.Document(
